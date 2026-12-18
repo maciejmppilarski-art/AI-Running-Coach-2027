@@ -55,7 +55,7 @@ A candidate must be from the same user and sport, and fall within a 15-minute se
 - distance difference no greater than the larger of 50 metres or 2% of the FIT distance;
 - exactly one candidate satisfying those checks.
 
-A broad/partial candidate without a unique strong match is marked `needs_review`. A lack of candidates creates a new confirmed activity. This is intentionally conservative: a duplicate requiring review is safer than silently merging the wrong sessions.
+A broad/partial candidate without a unique strong match (including a candidate with no usable distance) is marked `needs_review`. A lack of candidates creates a new confirmed activity. This is intentionally conservative: a duplicate requiring review is safer than silently merging the wrong sessions.
 
 ## Privacy and security
 
