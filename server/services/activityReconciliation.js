@@ -29,9 +29,9 @@ function chooseStravaMatch(fitSession, candidates) {
       && rawCandidateDistance !== undefined
       && Number.isFinite(candidateDistance)
       && Number.isFinite(fitSession.distanceM);
-    const distanceClose = !distanceKnown
-      || Math.abs(candidateDistance - fitSession.distanceM) <= distanceTolerance(fitSession.distanceM);
-    return timeClose && distanceClose;
+    const distanceClose = distanceKnown
+      && Math.abs(candidateDistance - fitSession.distanceM) <= distanceTolerance(fitSession.distanceM);
+    return timeClose && distanceKnown && distanceClose;
   });
 
   if (confident.length === 1) {
