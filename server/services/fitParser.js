@@ -75,7 +75,7 @@ function recordsForSession(records, session, nextSession) {
 
   return records.filter(record => {
     const timestamp = toDate(record.timestamp);
-    return timestamp && timestamp >= start && (!end || timestamp <= end);
+    return timestamp && timestamp >= start && (!end || timestamp < end);
   });
 }
 
