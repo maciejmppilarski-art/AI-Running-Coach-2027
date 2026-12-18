@@ -107,8 +107,7 @@ function normalizeParsedFit(parsed) {
         });
 
     const sampleRows = sessionRecords
-      .map(normalizeSample)
-      .map((_, index) => normalizeSample(sessionRecords[index], index, startedAt))
+      .map((record, index) => normalizeSample(record, index, startedAt))
       .filter(sample => sample.recordedAt || sample.elapsedSeconds !== null);
 
     return {
