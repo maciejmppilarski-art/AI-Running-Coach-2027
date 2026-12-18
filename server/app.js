@@ -8,6 +8,7 @@ const session = require('express-session');
 const goalRoutes = require('./routes/goalRoutes'); // Goal-related routes
 const planRoutes = require('./routes/planRoutes'); // Plan-related routes
 const stravaRoutes = require('./routes/stravaRoutes'); // Strava-related routes
+const importRoutes = require('./routes/importRoutes'); // Coach 2027 imports
 const userRoutes = require('./routes/userRoutes'); // User-related routes
 const authRoutes = require('./routes/authRoutes'); // Google and Strava auth routes
 const errorHandler = require('./middleware/errorHandler'); // Error handler middleware
@@ -51,7 +52,8 @@ app.get('/', (req, res) => {
 // Routes
 app.use('/api/goals', goalRoutes); // Goal-related routes
 app.use('/api/plans', planRoutes); // Plan-related routes
-app.use('/api/strava', stravaRoutes); // Strava-related routes
+app.use('/api/strava', stravaRoutes); // Legacy Strava routes
+app.use('/api/import', importRoutes); // Authenticated FIT uploads
 app.use('/api/users', userRoutes); // User-related routes
 app.use('/api/auth', authRoutes); // Google auth routes
 
