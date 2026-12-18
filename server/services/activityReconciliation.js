@@ -23,8 +23,12 @@ function chooseStravaMatch(fitSession, candidates) {
   const confident = possible.filter(candidate => {
     const candidateStart = new Date(candidate.started_at || candidate.startedAt).getTime();
     const timeClose = Math.abs(candidateStart - fitStart) <= MATCH_WINDOW_MS;
-    const candidateDistance = Number(candidate.distance_m ?? candidate.distanceM);
-    const distanceKnown = Number.isFinite(candidateDistance) && Number.isFinite(fitSession.distanceM);
+    const rawCandidateDistance = candidate.distance_m ?? candidate.distanceM;
+    const candidateDistance = Number(rawCandidateDistance);
+    const distanceKnown = rawCandidateDistance !== null
+      && rawCandidateDistance !== undefined
+      && Number.isFinite(candidateDistance)
+      && Number.isFinite(fitSession.distanceM);
     const distanceClose = !distanceKnown
       || Math.abs(candidateDistance - fitSession.distanceM) <= distanceTolerance(fitSession.distanceM);
     return timeClose && distanceClose;
