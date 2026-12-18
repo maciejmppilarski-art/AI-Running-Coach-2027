@@ -26,6 +26,15 @@ test("does not auto-link when multiple candidates are plausible", () => {
   assert.equal(result.activityId, null);
 });
 
+test("sends a time-only candidate to manual review when distance is unavailable", () => {
+  const result = chooseStravaMatch(fit, [{
+    id: "125", started_at: new Date("2026-12-18T08:00:30.000Z"),
+    sport_type: "run", distance_m: null,
+  }]);
+  assert.equal(result.status, "needs_review");
+  assert.equal(result.activityId, null);
+});
+
 test("does not auto-link different sports or distant activities", () => {
   const result = chooseStravaMatch(fit, [
     { id: "123", started_at: new Date("2026-12-18T08:00:20.000Z"), sport_type: "ride", distance_m: 10000 },
