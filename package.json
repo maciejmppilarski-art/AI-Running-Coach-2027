@@ -19,7 +19,7 @@
     "passport-oauth2": "^1.8.0",
     "passport-strava-oauth2": "^0.1.3",
     "pg": "^8.14.1",
-    "@garmin/fitsdk": "21.223.0"
+    "fit-file-parser": "6.2.10"
   },
   "overrides": {
     "passport": "^0.7.0"
