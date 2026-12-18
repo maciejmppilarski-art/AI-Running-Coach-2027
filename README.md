@@ -98,3 +98,57 @@ This project demonstrates full-stack development, AI integration, machine learni
 ## License
 
 ISC License
+
+## Coach 2027 foundation (work in progress)
+
+Development for the Coach 2027 extension is taking place on the
+`feature/coach-2027-foundation` branch. The first foundation adds a
+multi-sport activity model and authenticated FIT-file import.
+
+### Requirements
+
+- Node.js 20 or newer
+- PostgreSQL with the original application schema already installed
+- An authenticated application session
+
+### Apply the additive migration
+
+Run this migration against an existing application database:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f server/db/migrations/001_coach_2027_foundation.sql
+```
+
+**Important:** do not rerun `server/db/schema.sql` against an existing database.
+That legacy file contains `DROP TABLE` statements. The Coach 2027 migration is
+additive and does not delete or rewrite the legacy tables.
+
+### Install and test
+
+```bash
+npm install
+npm test
+```
+
+### Import a FIT activity
+
+The authenticated endpoint accepts the raw FIT file body:
+
+```bash
+curl -X POST "http://localhost:5000/api/import/fit" \
+  -b cookies.txt \
+  -H "Content-Type: application/octet-stream" \
+  -H "X-File-Name: activity.fit" \
+  --data-binary "@activity.fit"
+```
+
+The upload is limited to 25 MB. The source file is stored outside the public
+web root in `server/storage/fit/` (or `FIT_STORAGE_DIR` if configured), and
+that location is excluded from Git. Samples omit GPS coordinates by default.
+FIT uploads are associated with existing Strava activities only when there is
+one high-confidence time/distance/sport match; uncertain matches are flagged
+for review instead of being silently merged.
+
+This first increment does not yet include a Strava-to-`activities` backfill,
+a review UI, or production object-storage configuration. Those are follow-up
+work items before relying on combined-source analytics.
