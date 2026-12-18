@@ -279,8 +279,9 @@ async function uploadFit(req, res, next) {
     if (createdStorageFile && storagePath) {
       await fs.unlink(storagePath).catch(() => {});
     }
-    if (error.message && /FIT|sesji|CRC|header|record/i.test(error.message)) {
-      return res.status(422).json({ success: false, error: error.message });
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    if (/FIT|sesji|CRC|header|record|file|small|empty/i.test(errorMessage)) {
+      return res.status(422).json({ success: false, error: errorMessage });
     }
     return next(error);
   }
