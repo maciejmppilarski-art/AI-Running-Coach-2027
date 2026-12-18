@@ -20,3 +20,6 @@ build/
 *.log
 *.sqlite3
 *.db
+# Private training data (never commit FIT uploads)
+server/storage/fit/
+server/storage/tmp/
