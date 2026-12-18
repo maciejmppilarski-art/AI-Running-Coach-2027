@@ -150,5 +150,7 @@ one high-confidence time/distance/sport match; uncertain matches are flagged
 for review instead of being silently merged.
 
 This first increment does not yet include a Strava-to-`activities` backfill,
-a review UI, or production object-storage configuration. Those are follow-up
-work items before relying on combined-source analytics.
+a review UI, or production object-storage configuration. Existing legacy
+Strava rows in `run_data` are not automatically used for matching until the
+dedicated backfill is implemented. Combined-source analytics must wait for
+that backfill and review workflow.
